@@ -1,0 +1,1287 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>جامعة بيشة - منصة التعليم الذكية</title>
+    <meta name="description" content="منصة تعليمية شاملة تدعم جميع المراحل التعليمية من المتوسطة إلى الجامعية">
+    <meta name="keywords" content="تعليم, منصة تعليمية, دورات, اختبارات, واجبات, جامعة بيشة">
+    
+    <!-- Modern CSS Files -->
+    <link rel="stylesheet" href="assets/css/modern-variables.css">
+    <link rel="stylesheet" href="assets/css/modern-animations.css">
+    <link rel="stylesheet" href="assets/css/base.css">
+    <link rel="stylesheet" href="assets/css/components.css">
+    <link rel="stylesheet" href="assets/css/interactive.css">
+    <link rel="stylesheet" href="assets/css/main.css">
+    <link rel="stylesheet" href="assets/css/inline-styles.css">
+    <link rel="stylesheet" href="assets/css/unified-header-footer.css">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;900&display=swap" rel="stylesheet">
+    
+    <!-- Animate.css -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+</head>
+<body>
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="loading-spinner-modern"></div>
+    </div>
+
+    <!-- Modern Header -->
+    <header class="modern-header" id="header">
+        <nav class="navbar-modern">
+            <a href="index.html" class="nav-brand-modern">
+                <div class="brand-icon">
+                    <i class="fas fa-graduation-cap"></i>
+                </div>
+                <span>جامعة بيشة</span>
+            </a>
+            <ul class="nav-menu-modern" id="navMenu">
+                <li><a href="index.html" class="nav-link-modern active">الرئيسية</a></li>
+                <li><a href="pages/courses/browse.html" class="nav-link-modern">المقررات</a></li>
+                <li><a href="pages/about.html" class="nav-link-modern">حولنا</a></li>
+                <li><a href="pages/contact.html" class="nav-link-modern">تواصل معنا</a></li>
+            </ul>
+            <div class="nav-actions-modern">
+                <a href="pages/auth/login.html" class="btn-modern btn-outline">تسجيل الدخول</a>
+                <a href="pages/auth/register.html" class="btn-modern btn-primary">إنشاء حساب</a>
+            </div>
+            <button class="nav-toggle" id="mobileToggle" aria-expanded="false">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </nav>
+    </header>
+
+    <!-- Floating Contact Button -->
+    <div class="floating-contact-btn" id="floatingContactBtn">
+        <i class="fas fa-headset"></i>
+    </div>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-section">
+        <div class="hero-content">
+            <h1 class="hero-title animate__animated animate__fadeInDown">
+                مرحباً بكم في <span class="text-gradient">جامعة بيشة</span>
+            </h1>
+            <p class="hero-subtitle animate__animated animate__fadeInUp animate__delay-1s">
+                منصة التعليم الذكية التي تدعم رحلتكم التعليمية بأحدث التقنيات والأساليب التعليمية المتطورة لتحقيق أفضل النتائج
+            </p>
+            <div class="hero-buttons animate__animated animate__fadeInUp animate__delay-2s">
+                <a href="pages/auth/register.html" class="btn-modern btn-primary">
+                    <i class="fas fa-user-plus"></i>
+                    ابدأ رحلتك التعليمية
+                </a>
+                <a href="pages/courses/browse.html" class="btn-modern btn-outline">
+                    <i class="fas fa-book-open"></i>
+                    استكشف المقررات
+                </a>
+            </div>
+        </div>
+    </section>
+        
+        .nav-link-modern::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            width: 0;
+            height: 2px;
+            background: var(--gradient-primary);
+            transition: all 0.3s ease;
+            transform: translateX(-50%);
+        }
+        
+        .nav-link-modern:hover,
+        .nav-link-modern.active {
+            color: var(--primary-600);
+            background: rgba(79, 70, 229, 0.1);
+        }
+        
+        .nav-link-modern:hover::before,
+        .nav-link-modern.active::before {
+            width: 80%;
+        }
+        
+        .nav-actions-modern {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        
+        /* Modern Buttons */
+        .btn-modern {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            padding: 0.75rem 1.5rem;
+            border-radius: 1.5rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            border: none;
+            cursor: pointer;
+        }
+        
+        .btn-primary-modern {
+            background: var(--gradient-primary);
+            color: white;
+            box-shadow: var(--shadow-primary);
+        }
+        
+        .btn-primary-modern:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 15px -3px rgba(79, 70, 229, 0.3);
+        }
+        
+        .btn-outline-modern {
+            background: transparent;
+            color: var(--primary-600);
+            border: 2px solid var(--primary-600);
+        }
+        
+        .btn-outline-modern:hover {
+            background: var(--primary-600);
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-contact);
+        }
+        
+        /* Hero Section */
+        .hero-modern {
+            background: var(--gradient-hero);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+            margin-top: 80px;
+            clip-path: ellipse(100% 80% at 50% 20%);
+        }
+        
+        .hero-modern::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000"><circle cx="200" cy="200" r="150" fill="rgba(255,255,255,0.15)"/><circle cx="800" cy="300" r="200" fill="rgba(255,255,255,0.1)"/><circle cx="400" cy="700" r="180" fill="rgba(255,255,255,0.12)"/></svg>');
+            animation: float 8s ease-in-out infinite;
+        }
+        
+        .hero-content-modern {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 8rem 1.5rem;
+            text-align: center;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .hero-title-modern {
+            font-size: clamp(2.5rem, 5vw, 3.5rem);
+            font-weight: 900;
+            color: white;
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        .hero-subtitle-modern {
+            font-size: clamp(1.25rem, 2vw, 1.5rem);
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 2.5rem;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+            line-height: 1.6;
+        }
+        
+        .hero-actions-modern {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            justify-content: center;
+            margin-bottom: 2rem;
+        }
+        
+        .btn-hero-primary {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 1rem 2.5rem;
+            font-size: 1.125rem;
+            font-weight: 600;
+            border-radius: 2rem;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.75rem;
+            text-decoration: none;
+        }
+        
+        .btn-hero-primary:hover {
+            background: rgba(255, 255, 255, 0.25);
+            transform: translateY(-3px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        
+        .btn-hero-secondary {
+            background: transparent;
+            color: white;
+            border: 2px solid rgba(255, 255, 255, 0.5);
+            padding: 1rem 2.5rem;
+            font-size: 1.125rem;
+            font-weight: 600;
+            border-radius: 2rem;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-hero-secondary:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: white;
+            transform: translateY(-3px);
+        }
+        
+        /* Stats Section */
+        .stats-modern {
+            padding: 5rem 1.5rem;
+            background: white;
+            position: relative;
+        }
+        
+        .stats-grid-modern {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .stat-card-modern {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 1.5rem;
+            text-align: center;
+            box-shadow: var(--shadow-contact);
+            transition: all 0.3s ease;
+            border: 1px solid rgba(79, 70, 229, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .stat-card-modern::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 6px;
+            background: var(--gradient-primary);
+        }
+        
+        .stat-card-modern:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 25px 50px -12px rgba(79, 70, 229, 0.25);
+        }
+        
+        .stat-number-modern {
+            font-size: 3rem;
+            font-weight: 900;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 0.5rem;
+        }
+        
+        .stat-label-modern {
+            font-size: 1.25rem;
+            color: #6b7280;
+            font-weight: 500;
+        }
+        
+        /* Features Section */
+        .features-modern {
+            padding: 5rem 1.5rem;
+            background: #f9fafb;
+        }
+        
+        .section-header-modern {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto 4rem;
+        }
+        
+        .section-title-modern {
+            font-size: clamp(2rem, 4vw, 2.5rem);
+            font-weight: 800;
+            color: #1f2937;
+            margin-bottom: 1rem;
+        }
+        
+        .section-subtitle-modern {
+            font-size: 1.25rem;
+            color: #6b7280;
+            line-height: 1.6;
+        }
+        
+        .features-grid-modern {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .feature-card-modern {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 1.5rem;
+            box-shadow: var(--shadow-contact);
+            transition: all 0.3s ease;
+            border: 1px solid rgba(79, 70, 229, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .feature-card-modern::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 6px;
+            background: var(--gradient-primary);
+        }
+        
+        .feature-card-modern:hover {
+            transform: translateY(-12px);
+            box-shadow: 0 25px 50px -12px rgba(79, 70, 229, 0.25);
+        }
+        
+        .feature-icon-modern {
+            width: 80px;
+            height: 80px;
+            background: var(--gradient-primary);
+            border-radius: 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 4px 6px -1px rgba(79, 70, 229, 0.1), 0 2px 4px -2px rgba(79, 70, 229, 0.1);
+        }
+        
+        .feature-icon-modern i {
+            font-size: 2rem;
+            color: white;
+        }
+        
+        .feature-title-modern {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #1f2937;
+            margin-bottom: 1rem;
+        }
+        
+        .feature-description-modern {
+            color: #6b7280;
+            line-height: 1.7;
+        }
+        
+        /* Courses Section */
+        .courses-modern {
+            padding: 5rem 1.5rem;
+            background: white;
+        }
+        
+        .courses-grid-modern {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+            gap: 2rem;
+            max-width: 1400px;
+            margin: 0 auto 3rem;
+        }
+        
+        .course-card-modern {
+            background: white;
+            border-radius: 1.5rem;
+            overflow: hidden;
+            box-shadow: var(--shadow-contact);
+            transition: all 0.3s ease;
+            border: 1px solid rgba(79, 70, 229, 0.1);
+        }
+        
+        .course-card-modern:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 25px 50px -12px rgba(79, 70, 229, 0.25);
+        }
+        
+        .course-image-modern {
+            height: 240px;
+            background: var(--gradient-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .course-image-modern::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="1"/></svg>');
+        }
+        
+        .course-image-modern i {
+            font-size: 4rem;
+            color: white;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .course-content-modern {
+            padding: 1.5rem;
+        }
+        
+        .course-level-modern {
+            background: var(--gradient-primary);
+            color: white;
+            padding: 0.25rem 1rem;
+            border-radius: 9999px;
+            font-size: 0.875rem;
+            font-weight: 600;
+            display: inline-block;
+            margin-bottom: 1rem;
+        }
+        
+        .course-title-modern {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: #1f2937;
+            margin-bottom: 0.75rem;
+        }
+        
+        .course-description-modern {
+            color: #6b7280;
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+        }
+        
+        .course-meta-modern {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            font-size: 0.875rem;
+            color: #9ca3af;
+        }
+        
+        .course-meta-modern span {
+            display: flex;
+            align-items: center;
+            gap: 0.25rem;
+        }
+        
+        .course-actions-modern {
+            display: flex;
+            gap: 0.75rem;
+        }
+        
+        .btn-course-primary {
+            flex: 1;
+            background: var(--gradient-primary);
+            color: white;
+            text-align: center;
+            padding: 0.75rem 1.5rem;
+            border-radius: 1.5rem;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-course-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 15px -3px rgba(79, 70, 229, 0.3);
+        }
+        
+        /* CTA Section */
+        .cta-modern {
+            padding: 6rem 1.5rem;
+            background: var(--gradient-hero);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            clip-path: ellipse(120% 80% at 50% 80%);
+        }
+        
+        .cta-modern::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000"><circle cx="200" cy="300" r="150" fill="rgba(255,255,255,0.15)"/><circle cx="800" cy="200" r="200" fill="rgba(255,255,255,0.1)"/><circle cx="500" cy="700" r="180" fill="rgba(255,255,255,0.12)"/></svg>');
+            animation: float 8s ease-in-out infinite reverse;
+        }
+        
+        .cta-content-modern {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .cta-title-modern {
+            font-size: clamp(2rem, 4vw, 2.5rem);
+            font-weight: 800;
+            color: white;
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        .cta-subtitle-modern {
+            font-size: clamp(1.125rem, 2vw, 1.25rem);
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 2.5rem;
+            line-height: 1.6;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        /* Footer */
+        .footer-modern {
+            background: #111827;
+            color: #d1d5db;
+            padding: 4rem 1.5rem 2rem;
+        }
+        
+        .footer-content-modern {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .footer-grid-modern {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+        
+        .footer-brand-modern {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: white;
+            margin-bottom: 1rem;
+        }
+        
+        .footer-brand-modern i {
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .footer-description-modern {
+            line-height: 1.7;
+            margin-bottom: 1.5rem;
+            color: #9ca3af;
+        }
+        
+        .footer-section-title-modern {
+            font-size: 1.125rem;
+            font-weight: 700;
+            color: white;
+            margin-bottom: 1rem;
+        }
+        
+        .footer-links-modern {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        
+        .footer-links-modern li {
+            margin-bottom: 0.5rem;
+        }
+        
+        .footer-links-modern a {
+            color: #9ca3af;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        
+        .footer-links-modern a:hover {
+            color: var(--primary-400);
+        }
+        
+        .social-links-modern {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+        
+        .social-links-modern a {
+            width: 48px;
+            height: 48px;
+            background: var(--gradient-primary);
+            border-radius: 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            box-shadow: var(--shadow-primary);
+        }
+        
+        .social-links-modern a:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 15px -3px rgba(79, 70, 229, 0.3);
+        }
+        
+        .footer-bottom-modern {
+            border-top: 1px solid #374151;
+            padding-top: 2rem;
+            text-align: center;
+            color: #6b7280;
+        }
+        
+        /* Mobile Menu */
+        .mobile-menu-toggle-modern {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: #374151;
+            cursor: pointer;
+            padding: 0.5rem;
+            border-radius: 0.75rem;
+            transition: all 0.3s ease;
+        }
+        
+        .mobile-menu-toggle-modern:hover {
+            background: #f3f4f6;
+            color: var(--primary-600);
+        }
+        
+        /* Floating Contact Button */
+        .floating-contact-btn {
+            position: fixed;
+            bottom: 2rem;
+            left: 2rem;
+            width: 60px;
+            height: 60px;
+            background: var(--gradient-primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            box-shadow: 0 10px 15px -3px rgba(79, 70, 229, 0.3);
+            z-index: 100;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .floating-contact-btn:hover {
+            transform: translateY(-5px) scale(1.1);
+            box-shadow: 0 20px 25px -5px rgba(79, 70, 229, 0.3);
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .mobile-menu-toggle-modern {
+                display: block;
+            }
+            
+            .nav-menu-modern {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: rgba(255, 255, 255, 0.98);
+                backdrop-filter: blur(20px);
+                border-top: 1px solid #e5e7eb;
+                flex-direction: column;
+                padding: 1.5rem;
+                gap: 1rem;
+                box-shadow: var(--shadow-contact);
+            }
+            
+            .nav-menu-modern.active {
+                display: flex;
+            }
+            
+            .hero-modern {
+                clip-path: ellipse(150% 80% at 50% 20%);
+                padding: 6rem 1rem;
+            }
+            
+            .cta-modern {
+                clip-path: ellipse(150% 80% at 50% 80%);
+                padding: 4rem 1rem;
+            }
+            
+            .hero-actions-modern {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .btn-hero-primary,
+            .btn-hero-secondary {
+                width: 100%;
+                max-width: 300px;
+            }
+            
+            .features-grid-modern,
+            .courses-grid-modern {
+                grid-template-columns: 1fr;
+            }
+            
+            .stats-grid-modern {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .floating-contact-btn {
+                bottom: 1rem;
+                left: 1rem;
+                width: 50px;
+                height: 50px;
+                font-size: 1.25rem;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .stats-grid-modern {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        /* Scroll Animations */
+        .scroll-reveal {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 0.8s cubic-bezier(0.165, 0.84, 0.44, 1);
+        }
+        
+        .scroll-reveal.revealed {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        /* Loading Animation */
+        .loading-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: var(--gradient-hero);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            transition: opacity 0.5s ease-out;
+        }
+        
+        .loading-overlay.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+        
+        .loading-spinner-modern {
+            width: 60px;
+            height: 60px;
+            border: 4px solid rgba(255, 255, 255, 0.3);
+            border-top: 4px solid white;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+        
+        /* Floating Animation */
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-20px);
+            }
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="loading-spinner-modern"></div>
+    </div>
+
+    <!-- Modern Header -->
+    <header class="modern-header" id="header">
+        <nav class="navbar-modern">
+            <a href="index.html" class="nav-brand-modern">
+                <img src="assets/images/university-logo.png" alt="شعار جامعة بيشة" style="height: 40px; margin-right: 10px;">
+                <span>جامعة بيشة</span>
+            </a>
+            <ul class="nav-menu-modern" id="navMenu">
+                <li><a href="index.html" class="nav-link-modern active">الرئيسية</a></li>
+                <li><a href="pages/courses/browse.html" class="nav-link-modern">المقررات</a></li>
+                <li><a href="pages/about.html" class="nav-link-modern">حولنا</a></li>
+                <li><a href="pages/contact.html" class="nav-link-modern">تواصل معنا</a></li>
+            </ul>
+            <div class="nav-actions-modern">
+                <a href="pages/auth/login.html" class="btn-modern btn-outline-modern">تسجيل الدخول</a>
+                <a href="pages/auth/register.html" class="btn-modern btn-primary-modern">إنشاء حساب</a>
+            </div>
+            <button class="mobile-menu-toggle-modern" id="mobileToggle">
+                <i class="fas fa-bars"></i>
+            </button>
+        </nav>
+    </header>
+
+    <!-- Floating Contact Button -->
+    <div class="floating-contact-btn" id="floatingContactBtn">
+        <i class="fas fa-headset"></i>
+    </div>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-modern scroll-reveal">
+        <div class="hero-content-modern">
+            <h1 class="hero-title-modern animate__animated animate__fadeInDown">
+                مرحباً بكم في <span style="background: var(--gradient-primary); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">جامعة بيشة</span>
+            </h1>
+            <p class="hero-subtitle-modern animate__animated animate__fadeInDown animate__delay-1s">
+                منصة التعليم الذكية التي تدعم رحلتكم التعليمية من المرحلة المتوسطة إلى الجامعية بأحدث التقنيات والأساليب التعليمية المتطورة
+            </p>
+            <div class="hero-actions-modern animate__animated animate__fadeInDown animate__delay-2s">
+                <a href="auth/register.html" class="btn-modern btn-hero-primary">
+                    <i class="fas fa-rocket"></i>
+                    ابدأ رحلتك التعليمية
+                </a>
+                <a href="#courses" class="btn-modern btn-hero-secondary">
+                    <i class="fas fa-compass"></i>
+                    استكشف المقررات
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats-modern">
+        <div class="stats-grid-modern">
+            <div class="stat-card-modern scroll-reveal hover-lift">
+                <div class="stat-number-modern" data-count="1250">0+</div>
+                <div class="stat-label-modern">طالب وطالبة</div>
+            </div>
+            <div class="stat-card-modern scroll-reveal hover-lift animate-delay-200">
+                <div class="stat-number-modern" data-count="85">0+</div>
+                <div class="stat-label-modern">مقرر دراسي</div>
+            </div>
+            <div class="stat-card-modern scroll-reveal hover-lift animate-delay-300">
+                <div class="stat-number-modern" data-count="45">0+</div>
+                <div class="stat-label-modern">معلم ومعلمة</div>
+            </div>
+            <div class="stat-card-modern scroll-reveal hover-lift animate-delay-500">
+                <div class="stat-number-modern" data-count="95">0%</div>
+                <div class="stat-label-modern">معدل الإنجاز</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features-modern">
+        <div class="section-header-modern scroll-reveal">
+            <h2 class="section-title-modern">لماذا تختار جامعة بيشة؟</h2>
+            <p class="section-subtitle-modern">نقدم لك أفضل تجربة تعليمية تفاعلية ومتطورة مع أحدث التقنيات</p>
+        </div>
+        
+        <div class="features-grid-modern">
+            <div class="feature-card-modern scroll-reveal hover-lift">
+                <div class="feature-icon-modern">
+                    <i class="fas fa-book-open"></i>
+                </div>
+                <h3 class="feature-title-modern">محتوى تعليمي شامل</h3>
+                <p class="feature-description-modern">مقررات متنوعة تغطي جميع المراحل التعليمية بمحتوى عالي الجودة ومتوافق مع المناهج الحديثة والمعايير العالمية</p>
+            </div>
+            
+            <div class="feature-card-modern scroll-reveal hover-lift animate-delay-200">
+                <div class="feature-icon-modern">
+                    <i class="fas fa-users"></i>
+                </div>
+                <h3 class="feature-title-modern">تفاعل مع المعلمين</h3>
+                <p class="feature-description-modern">تواصل مباشر مع المعلمين المتخصصين والحصول على الدعم والإرشاد اللازم على مدار الساعة</p>
+            </div>
+            
+            <div class="feature-card-modern scroll-reveal hover-lift animate-delay-300">
+                <div class="feature-icon-modern">
+                    <i class="fas fa-chart-line"></i>
+                </div>
+                <h3 class="feature-title-modern">تتبع التقدم</h3>
+                <p class="feature-description-modern">نظام متقدم لتتبع تقدمك الأكاديمي ومراقبة أدائك في الاختبارات والواجبات مع تقارير مفصلة</p>
+            </div>
+            
+            <div class="feature-card-modern scroll-reveal hover-lift animate-delay-500">
+                <div class="feature-icon-modern">
+                    <i class="fas fa-mobile-alt"></i>
+                </div>
+                <h3 class="feature-title-modern">تعلم في أي مكان</h3>
+                <p class="feature-description-modern">منصة متجاوبة تعمل على جميع الأجهزة لتتمكن من التعلم في أي وقت ومكان بسهولة وراحة</p>
+            </div>
+            
+            <div class="feature-card-modern scroll-reveal hover-lift animate-delay-700">
+                <div class="feature-icon-modern">
+                    <i class="fas fa-certificate"></i>
+                </div>
+                <h3 class="feature-title-modern">شهادات معتمدة</h3>
+                <p class="feature-description-modern">احصل على شهادات إتمام معتمدة عند إنجاز المقررات بنجاح مع إمكانية التحقق الرقمي</p>
+            </div>
+            
+            <div class="feature-card-modern scroll-reveal hover-lift animate-delay-1000">
+                <div class="feature-icon-modern">
+                    <i class="fas fa-clock"></i>
+                </div>
+                <h3 class="feature-title-modern">مرونة في التعلم</h3>
+                <p class="feature-description-modern">تعلم بالسرعة التي تناسبك مع إمكانية الوصول للمحتوى على مدار الساعة وجدولة مخصصة</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Courses Section -->
+    <section id="courses" class="courses-modern">
+        <div class="section-header-modern scroll-reveal">
+            <h2 class="section-title-modern">المقررات المتاحة</h2>
+            <p class="section-subtitle-modern">اكتشف مجموعة واسعة من المقررات التعليمية المصممة خصيصاً لك</p>
+        </div>
+        
+        <div class="courses-grid-modern">
+            <div class="course-card-modern scroll-reveal hover-lift">
+                <div class="course-image-modern">
+                    <i class="fas fa-calculator"></i>
+                </div>
+                <div class="course-content-modern">
+                    <span class="course-level-modern">المرحلة المتوسطة</span>
+                    <h3 class="course-title-modern">الرياضيات - الصف السابع</h3>
+                    <p class="course-description-modern">مقرر شامل يغطي الأعداد الصحيحة والكسور والهندسة الأساسية مع تطبيقات عملية</p>
+                    <div class="course-meta-modern">
+                        <span><i class="fas fa-clock"></i> 16 أسبوع</span>
+                        <span><i class="fas fa-users"></i> 25 طالب</span>
+                    </div>
+                    <div class="course-actions-modern">
+                        <a href="courses/course-details.html?id=1" class="btn-course-primary">
+                            عرض التفاصيل
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="course-card-modern scroll-reveal hover-lift animate-delay-200">
+                <div class="course-image-modern">
+                    <i class="fas fa-atom"></i>
+                </div>
+                <div class="course-content-modern">
+                    <span class="course-level-modern">المرحلة الثانوية</span>
+                    <h3 class="course-title-modern">الفيزياء - الصف الأول الثانوي</h3>
+                    <p class="course-description-modern">دراسة الميكانيكا والحرارة والضوء مع تطبيقات عملية ومختبرات افتراضية</p>
+                    <div class="course-meta-modern">
+                        <span><i class="fas fa-clock"></i> 16 أسبوع</span>
+                        <span><i class="fas fa-users"></i> 20 طالب</span>
+                    </div>
+                    <div class="course-actions-modern">
+                        <a href="courses/course-details.html?id=3" class="btn-course-primary">
+                            عرض التفاصيل
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="course-card-modern scroll-reveal hover-lift animate-delay-300">
+                <div class="course-image-modern">
+                    <i class="fas fa-code"></i>
+                </div>
+                <div class="course-content-modern">
+                    <span class="course-level-modern">المرحلة الجامعية</span>
+                    <h3 class="course-title-modern">مقدمة في البرمجة</h3>
+                    <p class="course-description-modern">تعلم أساسيات البرمجة باستخدام لغة Python من الصفر مع مشاريع عملية</p>
+                    <div class="course-meta-modern">
+                        <span><i class="fas fa-clock"></i> 16 أسبوع</span>
+                        <span><i class="fas fa-users"></i> 35 طالب</span>
+                    </div>
+                    <div class="course-actions-modern">
+                        <a href="courses/course-details.html?id=5" class="btn-course-primary">
+                            عرض التفاصيل
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="text-center scroll-reveal">
+            <a href="courses/browse.html" class="btn-modern btn-primary-modern" style="padding: 1rem 2rem; font-size: 1.125rem;">
+                <i class="fas fa-th-large"></i>
+                عرض جميع المقررات
+            </a>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-modern">
+        <div class="cta-content-modern scroll-reveal">
+            <h2 class="cta-title-modern animate__animated animate__fadeInUp">ابدأ رحلتك التعليمية اليوم</h2>
+            <p class="cta-subtitle-modern animate__animated animate__fadeInUp animate__delay-1s">انضم إلى آلاف الطلاب الذين يحققون أهدافهم التعليمية معنا واكتشف إمكانياتك الحقيقية</p>
+            <a href="auth/register.html" class="btn-modern btn-hero-primary animate__animated animate__fadeInUp animate__delay-2s">
+                <i class="fas fa-user-plus"></i>
+                إنشاء حساب مجاني
+            </a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer-modern">
+        <div class="footer-content-modern">
+            <div class="footer-grid-modern">
+                <div>
+                    <div class="footer-brand-modern">
+                        <i class="fas fa-graduation-cap"></i>
+                        <span>جامعة بيشة</span>
+                    </div>
+                    <p class="footer-description-modern">منصة التعليم الذكية التي تدعم رحلتكم التعليمية بأحدث التقنيات والأساليب التعليمية المتطورة لتحقيق أفضل النتائج.</p>
+                    <div class="social-links-modern">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="footer-section-title-modern">روابط سريعة</h4>
+                    <ul class="footer-links-modern">
+                        <li><a href="#home">الرئيسية</a></li>
+                        <li><a href="#courses">المقررات</a></li>
+                        <li><a href="pages/about.html">حولنا</a></li>
+                        <li><a href="pages/contact.html">تواصل معنا</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="footer-section-title-modern">الخدمات</h4>
+                    <ul class="footer-links-modern">
+                        <li><a href="pages/courses/browse.html">تصفح المقررات</a></li>
+                        <li><a href="pages/auth/register.html">إنشاء حساب</a></li>
+                        <li><a href="pages/auth/login.html">تسجيل الدخول</a></li>
+                        <li><a href="#">الدعم الفني</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="footer-section-title-modern">تواصل معنا</h4>
+                    <div class="footer-description-modern">
+                        <p><i class="fas fa-envelope"></i> info@ub.edu.sa</p>
+                        <p><i class="fas fa-phone"></i> +966 11 123 4567</p>
+                        <p><i class="fas fa-map-marker-alt"></i> بيشة، المملكة العربية السعودية</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom-modern">
+                <p>&copy; 2025 جامعة بيشة. جميع الحقوق محفوظة.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        // Immediate execution - Hide loading overlay ASAP
+        (function() {
+            const loadingOverlay = document.getElementById('loadingOverlay');
+            if (loadingOverlay) {
+                loadingOverlay.style.cssText = 'display: none !important; opacity: 0 !important; visibility: hidden !important;';
+            }
+        })();
+        
+        // Force hide loading overlay immediately
+        function hideLoadingOverlay() {
+            const loadingOverlay = document.getElementById('loadingOverlay');
+            if (loadingOverlay) {
+                // Apply multiple hiding methods with !important
+                loadingOverlay.style.cssText = 'display: none !important; opacity: 0 !important; visibility: hidden !important; pointer-events: none !important; z-index: -9999 !important;';
+                loadingOverlay.classList.add('hidden');
+                loadingOverlay.remove(); // Remove completely from DOM
+                console.log('🚀 Loading overlay hidden and removed successfully');
+            }
+        }
+        
+        // Hide loading overlay immediately when DOM is ready
+        document.addEventListener('DOMContentLoaded', hideLoadingOverlay);
+        
+        // Backup: Hide loading overlay after page load
+        window.addEventListener('load', hideLoadingOverlay);
+        
+        // Emergency backup: Hide after 1 second no matter what
+        setTimeout(hideLoadingOverlay, 1000);
+
+        // Header Scroll Effect
+        window.addEventListener('scroll', function() {
+            const header = document.getElementById('header');
+            if (window.scrollY > 100) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        // Mobile Menu Toggle
+        document.getElementById('mobileToggle').addEventListener('click', function() {
+            const navMenu = document.getElementById('navMenu');
+            navMenu.classList.toggle('active');
+            
+            const icon = this.querySelector('i');
+            if (navMenu.classList.contains('active')) {
+                icon.className = 'fas fa-times';
+            } else {
+                icon.className = 'fas fa-bars';
+            }
+        });
+
+        // Smooth Scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Scroll Reveal Animation
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('revealed');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.scroll-reveal').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Counter Animation
+        function animateCounter(element, target, suffix = '') {
+            let current = 0;
+            const increment = target / 100;
+            const timer = setInterval(() => {
+                current += increment;
+                if (current >= target) {
+                    current = target;
+                    clearInterval(timer);
+                }
+                element.textContent = Math.floor(current) + suffix;
+            }, 20);
+        }
+
+        // Animate counters when they come into view
+        const counterObserver = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const element = entry.target;
+                    const target = parseInt(element.dataset.count);
+                    const suffix = element.textContent.includes('%') ? '%' : '+';
+                    animateCounter(element, target, suffix);
+                    counterObserver.unobserve(element);
+                }
+            });
+        }, { threshold: 0.5 });
+
+        document.querySelectorAll('[data-count]').forEach(el => {
+            counterObserver.observe(el);
+        });
+
+        // Active Navigation Link
+        window.addEventListener('scroll', function() {
+            const sections = document.querySelectorAll('section[id]');
+            const navLinks = document.querySelectorAll('.nav-link-modern');
+            
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (scrollY >= (sectionTop - 200)) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === '#' + current || 
+                    (link.getAttribute('href') === 'index.html' && current === '')) {
+                    link.classList.add('active');
+                }
+            });
+        });
+
+        // Floating contact button click
+        document.getElementById('floatingContactBtn').addEventListener('click', function() {
+            document.querySelector('a[href="contact.html"]').click();
+        });
+
+        // Add hover effects
+        document.querySelectorAll('.hover-lift').forEach(element => {
+            element.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-8px)';
+            });
+            
+            element.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(0)';
+            });
+        });
+    </script>
+    
+    <!-- External JavaScript -->
+    <script src="assets/js/main.js?v=2025010703"></script>
+    
+    <!-- Unified Navigation JavaScript -->
+    <script src="assets/js/unified-navigation.js"></script>
+</body>
+</html>

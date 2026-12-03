@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تفاصيل المقرر | جامعة بيشة</title>
+    
+    <!-- CSS Files -->
+    <link rel="stylesheet" href="../assets/css/modern-variables.css">
+    <link rel="stylesheet" href="../assets/css/modern-animations.css">
+    <link rel="stylesheet" href="../assets/css/base.css">
+    <link rel="stylesheet" href="../assets/css/components.css">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;900&display=swap" rel="stylesheet">
+    
+    <!-- Animate.css -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+    
+    <style>
+        :root {
+            --font-body: 'Tajawal', sans-serif;
+            --primary-500: #4f46e5;
+            --primary-600: #4338ca;
+            --gradient-primary: linear-gradient(135deg, #6366f1 0%, #4f46e5 100%);
+            --gradient-success: linear-gradient(135deg, #10b981 0%, #3b82f6 100%);
+            --gradient-warning: linear-gradient(135deg, #f59e0b 0%, #ef4444 100%);
+            --gradient-hero: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+            --shadow-contact: 0 20px 25px -5px rgba(79, 70, 229, 0.1), 0 10px 10px -5px rgba(79, 70, 229, 0.04);
+            --card-bg: rgba(255, 255, 255, 0.95);
+            --glass-bg: rgba(255, 255, 255, 0.1);
+            --border-color: rgba(226, 232, 240, 0.8);
+        }
+        
+        body {
+            font-family: var(--font-body);
+            background-color: #f9fafb;
+            line-height: 1.6;
+        }
+        
+        .course-details-container {
+            margin-top: 100px;
+            min-height: 70vh;
+            padding: 2rem 1.5rem;
+            max-width: 1200px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .course-details-card {
+            background: var(--card-bg);
+            border-radius: 1.5rem;
+            box-shadow: var(--shadow-contact);
+            border: 1px solid rgba(79, 70, 229, 0.1);
+            padding: 2.5rem;
+            max-width: 900px;
+            margin: 0 auto;
+            transition: all 0.3s ease;
+        }
+        
+        .course-details-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 25px 50px -12px rgba(79, 70, 229, 0.25);
+        }
+        
+        .course-title-modern {
+            font-size: clamp(1.75rem, 3vw, 2.5rem);
+            font-weight: 800;
+            color: var(--primary-600);
+            margin-bottom: 0.75rem;
+        }
+        
+        .course-meta-modern {
+            color: #6b7280;
+            margin-bottom: 1.5rem;
+            display: flex;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+        
+        .course-meta-modern i {
+            margin-left: 0.5rem;
+            color: var(--primary-500);
+        }
+        
+        .course-objectives-list {
+            margin-bottom: 2rem;
+            padding-right: 1rem;
+        }
+        
+        .course-objectives-list h3 {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--primary-600);
+            margin-bottom: 1rem;
+        }
+        
+        .course-objectives-list ul {
+            color: #4b5563;
+            line-height: 2;
+            padding-right: 1rem;
+        }
+        
+        .course-objectives-list li {
+            margin-bottom: 0.5rem;
+            position: relative;
+        }
+        
+        .course-objectives-list li::before {
+            content: '';
+            position: absolute;
+            right: -1rem;
+            top: 0.75rem;
+            width: 6px;
+            height: 6px;
+            background: var(--gradient-primary);
+            border-radius: 50%;
+        }
+        
+        /* Lessons Table */
+        .lessons-table-container {
+            background: white;
+            border-radius: 1rem;
+            box-shadow: var(--shadow-contact);
+            border: 1px solid rgba(79, 70, 229, 0.1);
+            overflow: hidden;
+            margin-bottom: 2rem;
+        }
+        
+        .lessons-table-modern {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        .lessons-table-modern th, 
+        .lessons-table-modern td {
+            padding: 1rem;
+            text-align: center;
+            border-bottom: 1px solid var(--border-color);
+        }
+        
+        .lessons-table-modern th {
+            background: rgba(79, 70, 229, 0.05);
+            color: var(--primary-600);
+            font-weight: 700;
+        }
+        
+        .lessons-table-modern tr:hover {
+            background: rgba(79, 70, 229, 0.03);
+        }
+        
+        .lesson-status {
+            font-weight: 700;
+            padding: 0.5rem 1rem;
+            border-radius: 9999px;
+            font-size: 0.875rem;
+        }
+        
+        .lesson-status.completed {
+            background: rgba(16, 185, 129, 0.1);
+            color: #10b981;
+        }
+        
+        .lesson-status.upcoming {
+            background: rgba(245, 158, 11, 0.1);
+            color: #f59e0b;
+        }
+        
+        .course-actions {
+            text-align: center;
+            margin-top: 2rem;
+        }
+        
+        .btn-enroll-modern {
+            padding: 0.75rem 2rem;
+            font-size: 1.125rem;
+            border-radius: 1.5rem;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-enroll-modern:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 15px -3px rgba(79, 70, 229, 0.3);
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .course-details-container {
+                padding: 1rem;
+            }
+            
+            .course-details-card {
+                padding: 1.5rem;
+            }
+            
+            .course-meta-modern {
+                gap: 1rem;
+            }
+            
+            .lessons-table-container {
+                overflow-x: auto;
+            }
+            
+            .lessons-table-modern {
+                min-width: 500px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Modern Header -->
+    <header class="modern-header" id="header">
+        <nav class="navbar-modern">
+            <a href="../index.html" class="nav-brand-modern">
+                <img src="../assets/images/university-logo.png" alt="شعار جامعة بيشة" style="height: 40px; margin-right: 10px;">
+                <span>جامعة بيشة</span>
+            </a>
+            <ul class="nav-menu-modern" id="navMenu">
+                <li><a href="../index.html" class="nav-link-modern">الرئيسية</a></li>
+                <li><a href="browse.html" class="nav-link-modern">المقررات</a></li>
+                <li><a href="details.html" class="nav-link-modern active">تفاصيل المقرر</a></li>
+            </ul>
+            <div class="nav-actions-modern">
+                <a href="auth/login.html" class="btn-modern btn-outline-modern">تسجيل الدخول</a>
+                <a href="auth/register.html" class="btn-modern btn-primary-modern">إنشاء حساب</a>
+            </div>
+            <button class="mobile-menu-toggle-modern" id="mobileToggle">
+                <i class="fas fa-bars"></i>
+            </button>
+        </nav>
+    </header>
+
+    <main class="course-details-container">
+        <div class="course-details-card scroll-reveal animate__animated animate__fadeInUp">
+            <h1 class="course-title-modern">الرياضيات - الصف السابع</h1>
+            
+            <div class="course-meta-modern">
+                <span><i class="fas fa-user"></i> المعلم: أ. خالد الحربي</span>
+                <span><i class="fas fa-clock"></i> 16 أسبوع</span>
+                <span><i class="fas fa-users"></i> 25 طالب</span>
+            </div>
+            
+            <div class="course-objectives-list">
+                <h3>أهداف المقرر:</h3>
+                <ul>
+                    <li>فهم الأعداد الصحيحة والكسور.</li>
+                    <li>إتقان أساسيات الهندسة.</li>
+                    <li>تطبيقات عملية على المفاهيم الرياضية.</li>
+                </ul>
+            </div>
+            
+            <div class="lessons-table-container">
+                <h3 style="padding:1rem;color:var(--primary-600);font-size:1.25rem;font-weight:700;">جدول الدروس:</h3>
+                <table class="lessons-table-modern">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>عنوان الدرس</th>
+                            <th>تاريخ الدرس</th>
+                            <th>الحالة</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>1</td>
+                            <td>مقدمة في الأعداد الصحيحة</td>
+                            <td>2025-08-10</td>
+                            <td><span class="lesson-status completed">منجز</span></td>
+                        </tr>
+                        <tr>
+                            <td>2</td>
+                            <td>الكسور والعمليات عليها</td>
+                            <td>2025-08-17</td>
+                            <td><span class="lesson-status upcoming">قادم</span></td>
+                        </tr>
+                        <tr>
+                            <td>3</td>
+                            <td>الهندسة الأساسية</td>
+                            <td>2025-08-24</td>
+                            <td><span class="lesson-status upcoming">قادم</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            
+            <div class="course-actions">
+                <a href="#" class="btn-modern btn-enroll-modern btn-primary-modern">
+                    <i class="fas fa-sign-in-alt"></i> التسجيل في المقرر
+                </a>
+                <a href="browse.html" class="btn-modern btn-outline-modern" style="margin-right:1rem;">
+                    <i class="fas fa-arrow-right"></i> العودة للمقررات
+                </a>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer-modern">
+        <div class="footer-content-modern">
+            <div class="footer-grid-modern">
+                <div>
+                    <div class="footer-brand-modern">
+                        <i class="fas fa-graduation-cap"></i>
+                        <span>جامعة بيشة</span>
+                    </div>
+                    <p class="footer-description-modern">منصة التعليم الذكية التي تدعم رحلتكم التعليمية بأحدث التقنيات والأساليب التعليمية المتطورة لتحقيق أفضل النتائج.</p>
+                    <div class="social-links-modern">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="footer-section-title-modern">روابط سريعة</h4>
+                    <ul class="footer-links-modern">
+                        <li><a href="../index.html">الرئيسية</a></li>
+                        <li><a href="browse.html">المقررات</a></li>
+                        <li><a href="details.html">تفاصيل المقرر</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="footer-section-title-modern">الخدمات</h4>
+                    <ul class="footer-links-modern">
+                        <li><a href="browse.html">تصفح المقررات</a></li>
+                        <li><a href="auth/register.html">إنشاء حساب</a></li>
+                        <li><a href="auth/login.html">تسجيل الدخول</a></li>
+                        <li><a href="#">الدعم الفني</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="footer-section-title-modern">تواصل معنا</h4>
+                    <div class="footer-description-modern">
+                        <p><i class="fas fa-envelope"></i> info@ub.edu.sa</p>
+                        <p><i class="fas fa-phone"></i> +966 11 123 4567</p>
+                        <p><i class="fas fa-map-marker-alt"></i> بيشة، المملكة العربية السعودية</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom-modern">
+                <p>&copy; 2025 جامعة بيشة. جميع الحقوق محفوظة.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // تفعيل الحركات الجمالية
+        window.addEventListener('DOMContentLoaded', function() {
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+
+            const observer = new IntersectionObserver(function(entries) {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('revealed');
+                    }
+                });
+            }, observerOptions);
+
+            document.querySelectorAll('.scroll-reveal').forEach(el => {
+                observer.observe(el);
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,19 @@
+# IDE & OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Environment & Secrets
+.env
+.env.local
+config/secrets.php
+
+# Logs & Dependencies
+*.log
+vendor/
+node_modules/
+
+# User uploaded files
+uploads/*
+!uploads/.gitkeep

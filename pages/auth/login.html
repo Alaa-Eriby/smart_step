@@ -1,0 +1,797 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تسجيل الدخول - SmartStep</title>
+    
+    <!-- CSS Files -->
+    <link rel="stylesheet" href="../../assets/css/variables.css">
+    <link rel="stylesheet" href="../../assets/css/base.css">
+    <link rel="stylesheet" href="../../assets/css/components.css">
+    <link rel="stylesheet" href="../../assets/css/interactive.css">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
+    
+    <!-- AOS Animation -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary-color: #4361ee;
+            --primary-light: #e0e4fc;
+            --secondary-color: #3a0ca3;
+            --accent-color: #f72585;
+            --dark-color: #1a1a2e;
+            --light-color: #f8f9fa;
+            --gray-color: #6c757d;
+            --success-color: #4cc9f0;
+            --warning-color: #f8961e;
+            --danger-color: #ef233c;
+            --border-radius: 12px;
+            --box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+        
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background-color: var(--light-color);
+            color: var(--dark-color);
+            line-height: 1.7;
+        }
+        
+        .auth-container {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            padding: 2rem 1rem;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .auth-container:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiPjxkZWZzPjxwYXR0ZXJuIGlkPSJwYXR0ZXJuIiB3aWR0aD0iNDAiIGhlaWdodD0iNDAiIHBhdHRlcm5Vbml0cz0idXNlclNwYWNlT25Vc2UiIHBhdHRlcm5UcmFuc2Zvcm09InJvdGF0ZSg0NSkiPjxyZWN0IHdpZHRoPSIyMCIgaGVpZ2h0PSIyMCIgZmlsbD0icmdiYSgyNTUsMjU1LDI1NSwwLjAzKSIvPjwvcGF0dGVybj48L2RlZnM+PHJlY3QgZmlsbD0idXJsKCNwYXR0ZXJuKSIgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIvPjwvc3ZnPg==');
+        }
+        
+        .auth-card {
+            background: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            overflow: hidden;
+            max-width: 400px;
+            width: 100%;
+            transform: translateY(0);
+            transition: var(--transition);
+            position: relative;
+            z-index: 1;
+        }
+        
+        .auth-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+        }
+        
+        .auth-header {
+            background: var(--primary-color);
+            color: white;
+            padding: 2rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .auth-header:after {
+            content: '';
+            position: absolute;
+            bottom: -50px;
+            left: -50px;
+            width: 100px;
+            height: 100px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+        }
+        
+        .auth-header h1 {
+            margin: 0;
+            font-size: 1.8rem;
+            font-weight: 700;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .auth-header p {
+            margin: 0.5rem 0 0 0;
+            opacity: 0.9;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .auth-header i {
+            color: var(--accent-color);
+            margin-left: 10px;
+        }
+        
+        .auth-body {
+            padding: 2rem;
+        }
+        
+        .role-selector {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+            background: var(--light-color);
+            padding: 0.25rem;
+            border-radius: 8px;
+        }
+        
+        .role-option {
+            flex: 1;
+            padding: 0.75rem;
+            text-align: center;
+            border: none;
+            background: transparent;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+        
+        .role-option.active {
+            background: var(--primary-color);
+            color: white;
+            box-shadow: 0 4px 10px rgba(67, 97, 238, 0.3);
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: var(--dark-color);
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border: 2px solid rgba(0, 0, 0, 0.1);
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: var(--transition);
+            background-color: var(--light-color);
+        }
+        
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.2);
+        }
+        
+        .password-field {
+            position: relative;
+        }
+        
+        .password-toggle {
+            position: absolute;
+            left: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: var(--gray-color);
+            transition: var(--transition);
+        }
+        
+        .password-toggle:hover {
+            color: var(--primary-color);
+        }
+        
+        .form-options {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            font-size: 0.9rem;
+        }
+        
+        .remember-me {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .remember-me input {
+            width: 18px;
+            height: 18px;
+            accent-color: var(--primary-color);
+        }
+        
+        .forgot-password {
+            color: var(--primary-color);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+        
+        .forgot-password:hover {
+            color: var(--secondary-color);
+            text-decoration: underline;
+        }
+        
+        .login-btn {
+            width: 100%;
+            padding: 0.875rem;
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            margin-bottom: 1rem;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .login-btn:hover {
+            background: var(--secondary-color);
+            box-shadow: 0 5px 15px rgba(67, 97, 238, 0.4);
+        }
+        
+        .login-btn:disabled {
+            background: var(--gray-color);
+            cursor: not-allowed;
+        }
+        
+        .login-btn:after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 5px;
+            height: 5px;
+            background: rgba(255, 255, 255, 0.5);
+            opacity: 0;
+            border-radius: 100%;
+            transform: scale(1, 1) translate(-50%);
+            transform-origin: 50% 50%;
+        }
+        
+        .login-btn:focus:not(:active)::after {
+            animation: ripple 1s ease-out;
+        }
+        
+        .auth-footer {
+            text-align: center;
+            padding: 1rem 2rem 2rem;
+            color: var(--gray-color);
+        }
+        
+        .auth-footer a {
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+        
+        .auth-footer a:hover {
+            color: var(--secondary-color);
+            text-decoration: underline;
+        }
+        
+        .alert {
+            padding: 0.75rem 1rem;
+            border-radius: 6px;
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+            animation: fadeIn 0.3s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .alert-error {
+            background: rgba(239, 35, 60, 0.1);
+            color: var(--danger-color);
+            border-left: 4px solid var(--danger-color);
+        }
+        
+        .alert-success {
+            background: rgba(76, 201, 240, 0.1);
+            color: var(--success-color);
+            border-left: 4px solid var(--success-color);
+        }
+        
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255,255,255,.3);
+            border-radius: 50%;
+            border-top-color: #fff;
+            animation: spin 1s ease-in-out infinite;
+        }
+        
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        
+        @keyframes ripple {
+            0% {
+                transform: scale(0, 0);
+                opacity: 1;
+            }
+            20% {
+                transform: scale(25, 25);
+                opacity: 1;
+            }
+            100% {
+                opacity: 0;
+                transform: scale(40, 40);
+            }
+        }
+        
+        .back-home {
+            position: absolute;
+            top: 2rem;
+            right: 2rem;
+            color: white;
+            text-decoration: none;
+            font-size: 1.1rem;
+            opacity: 0.8;
+            transition: var(--transition);
+            z-index: 2;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .back-home:hover {
+            opacity: 1;
+            transform: translateX(-5px);
+        }
+        
+        .demo-credentials {
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid rgba(0, 0, 0, 0.1);
+            font-size: 0.8rem;
+        }
+        
+        .demo-credentials p {
+            margin: 0.3rem 0;
+        }
+        
+        .demo-credentials strong {
+            color: var(--primary-color);
+        }
+        
+        /* Responsive Styles */
+        @media (max-width: 576px) {
+            .auth-header {
+                padding: 1.5rem;
+            }
+            
+            .auth-body {
+                padding: 1.5rem;
+            }
+            
+            .role-selector {
+                flex-wrap: wrap;
+            }
+            
+            .role-option {
+                flex: 1 0 40%;
+            }
+            
+            .back-home {
+                top: 1rem;
+                right: 1rem;
+            }
+        }
+    </style>
+
+
+    <!-- JavaScript -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        // Initialize AOS animation
+        AOS.init({
+            duration: 800,
+            easing: 'ease-in-out',
+            once: true
+        });
+        
+        var userSelectedRole = '';
+        
+        // Role selection handler
+        document.querySelectorAll('.role-option').forEach(button => {
+            button.addEventListener('click', function() {
+                document.querySelectorAll('.role-option').forEach(btn => btn.classList.remove('active'));
+                this.classList.add('active');
+                userSelectedRole = this.dataset.role;
+            });
+        });
+        
+        // Toggle password visibility
+        function togglePassword() {
+            const passwordField = document.getElementById('password');
+            const passwordIcon = document.getElementById('passwordIcon');
+            
+            if (passwordField.type === 'password') {
+                passwordField.type = 'text';
+                passwordIcon.className = 'fas fa-eye-slash';
+            } else {
+                passwordField.type = 'password';
+                passwordIcon.className = 'fas fa-eye';
+            }
+        }
+        
+        // Form submission handler
+        document.getElementById('loginForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            const remember = document.getElementById('remember').checked;
+            
+            // Validate inputs
+            if (!email || !password) {
+                showAlert('يرجى ملء جميع الحقول المطلوبة', 'error');
+                return;
+            }
+            
+            // Show loading state
+            setLoading(true);
+            
+            try {
+                // Simulate API call
+                await new Promise(resolve => setTimeout(resolve, 1500));
+                
+                // Mock response
+                const mockUser = {
+                    id: 1,
+                    name: "Ali Ahmed",
+                    email: email,
+                    role: userSelectedRole || 'student',
+                    token: "mock-token-123456"
+                };
+                
+                showAlert('تم تسجيل الدخول بنجاح! جاري التوجيه...', 'success');
+                
+                // Store user data
+                if (remember) {
+                    localStorage.setItem('user', JSON.stringify(mockUser));
+                } else {
+                    sessionStorage.setItem('user', JSON.stringify(mockUser));
+                }
+                
+                // Redirect to dashboard
+                setTimeout(() => {
+                    window.location.href = getDashboardUrl(mockUser.role);
+                }, 1500);
+                
+            } catch (error) {
+                console.error('Login error:', error);
+                showAlert('حدث خطأ أثناء تسجيل الدخول', 'error');
+            } finally {
+                setLoading(false);
+            }
+        });
+        
+        function showAlert(message, type) {
+            const alertContainer = document.getElementById('alertContainer');
+            const alertClass = type === 'error' ? 'alert-error' : 'alert-success';
+            
+            alertContainer.innerHTML = `
+                <div class="alert ${alertClass}">
+                    ${message}
+                </div>
+            `;
+            
+            // Hide alert after 5 seconds
+            setTimeout(() => {
+                alertContainer.innerHTML = '';
+            }, 5000);
+        }
+        
+        function setLoading(loading) {
+            const loginBtn = document.getElementById('loginBtn');
+            const loginText = document.getElementById('loginText');
+            const loginLoading = document.getElementById('loginLoading');
+            
+            if (loading) {
+                loginBtn.disabled = true;
+                loginText.style.display = 'none';
+                loginLoading.style.display = 'inline-block';
+            } else {
+                loginBtn.disabled = false;
+                loginText.style.display = 'inline';
+                loginLoading.style.display = 'none';
+            }
+        }
+        
+        function getDashboardUrl(role) {
+            const dashboards = {
+                'student': '../students/dashboard.html',
+                'teacher': '../teachers/dashboard.html',
+                'admin': '../admin/dashboard.html'
+            };
+            
+            return dashboards[role] || '../../index.html';
+        }
+        
+        // Check for existing logged-in user
+        document.addEventListener('DOMContentLoaded', function() {
+            const user = JSON.parse(localStorage.getItem('user') || sessionStorage.getItem('user') || 'null');
+            
+            if (user) {
+                showAlert('أنت مسجل دخول بالفعل. جاري التوجيه...', 'success');
+                setTimeout(() => {
+                    window.location.href = getDashboardUrl(user.role);
+                }, 1500);
+            }
+        });
+    </script>
+
+</head>
+<body>
+    <div class="auth-container">
+        <a href="../../index.html" class="back-home">
+            <i class="fas fa-arrow-right"></i> العودة للرئيسية
+        </a>
+        
+        <div class="auth-card">
+            <div class="auth-header">
+                <h1><i class="fas fa-graduation-cap"></i> SmartStep</h1>
+                <p>تسجيل الدخول إلى حسابك</p>
+            </div>
+            
+            <div class="auth-body">
+                <div class="role-selector">
+                    <button type="button" class="role-option active" data-role="">جميع الأدوار</button>
+                    <button type="button" class="role-option" data-role="student">طالب</button>
+                    <button type="button" class="role-option" data-role="teacher">معلم</button>
+                    <button type="button" class="role-option" data-role="admin">إداري</button>
+                </div>
+                
+                <form id="loginForm">
+                    <div id="alertContainer"></div>
+                    
+                    <div class="form-group">
+                        <label for="email">البريد الإلكتروني</label>
+                        <input type="email" id="email" name="email" class="form-control" required 
+                               placeholder="أدخل بريدك الإلكتروني">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="password">كلمة المرور</label>
+                        <div class="password-field">
+                            <input type="password" id="password" name="password" class="form-control" required 
+                                   placeholder="أدخل كلمة المرور">
+                            <button type="button" class="password-toggle" onclick="togglePassword()">
+                                <i class="fas fa-eye" id="passwordIcon"></i>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="form-options">
+                        <label class="remember-me">
+                            <input type="checkbox" id="remember" name="remember">
+                            <span>تذكرني</span>
+                        </label>
+                        <a href="#" class="forgot-password">نسيت كلمة المرور؟</a>
+                    </div>
+                    
+                    <button type="submit" class="login-btn" id="loginBtn">
+                        <span id="loginText">تسجيل الدخول</span>
+                        <span id="loginLoading" class="loading" style="display: none;"></span>
+                    </button>
+                </form>
+            </div>
+            
+            <div class="auth-footer">
+                <p>ليس لديك حساب؟ <a href="register.html">إنشاء حساب جديد</a></p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Use 'var' to avoid block-scoped redeclaration issues
+            var userSelectedRole = '';
+        });
+    </script>
+
+    <script>
+        var userSelectedRole = '';
+        
+        // معالجة اختيار الدور
+        document.querySelectorAll('.role-option').forEach(button => {
+            button.addEventListener('click', function() {
+                document.querySelectorAll('.role-option').forEach(btn => btn.classList.remove('active'));
+                this.classList.add('active');
+                userSelectedRole = this.dataset.role;
+            });
+        });
+        
+        // تبديل إظهار كلمة المرور
+        function togglePassword() {
+            const passwordField = document.getElementById('password');
+            const passwordIcon = document.getElementById('passwordIcon');
+            
+            if (passwordField.type === 'password') {
+                passwordField.type = 'text';
+                passwordIcon.className = 'fas fa-eye-slash';
+            } else {
+                passwordField.type = 'password';
+                passwordIcon.className = 'fas fa-eye';
+            }
+        }
+        
+        // معالجة نموذج تسجيل الدخول
+        document.getElementById('loginForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            const remember = document.getElementById('remember').checked;
+            
+            // التحقق من صحة البيانات
+            if (!email || !password) {
+                showAlert('يرجى ملء جميع الحقول المطلوبة', 'error');
+                return;
+            }
+            
+            // إظهار حالة التحميل
+            setLoading(true);
+            
+            try {
+                const response = await fetch('../../api/users.php?action=login', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        email: email,
+                        password: password,
+                        role: userSelectedRole,
+                        remember: remember
+                    })
+                });
+                
+                const data = await response.json();
+                
+                if (data.success) {
+                    showAlert('تم تسجيل الدخول بنجاح! جاري التوجيه...', 'success');
+                    
+                    // حفظ بيانات المستخدم
+                    if (remember) {
+                        localStorage.setItem('user', JSON.stringify(data.user));
+                    } else {
+                        sessionStorage.setItem('user', JSON.stringify(data.user));
+                    }
+                    
+                    // التوجيه إلى لوحة التحكم المناسبة
+                    setTimeout(() => {
+                        window.location.href = data.redirect || getDashboardUrl(data.user.role);
+                    }, 1500);
+                    
+                } else {
+                    showAlert(data.error || 'حدث خطأ أثناء تسجيل الدخول', 'error');
+                }
+                
+            } catch (error) {
+                console.error('خطأ في تسجيل الدخول:', error);
+                showAlert('حدث خطأ في الاتصال. يرجى المحاولة مرة أخرى.', 'error');
+            } finally {
+                setLoading(false);
+            }
+        });
+        
+        function showAlert(message, type) {
+            const alertContainer = document.getElementById('alertContainer');
+            const alertClass = type === 'error' ? 'alert-error' : 'alert-success';
+            
+            alertContainer.innerHTML = `
+                <div class="alert ${alertClass}">
+                    ${message}
+                </div>
+            `;
+            
+            // إخفاء التنبيه بعد 5 ثوانٍ
+            setTimeout(() => {
+                alertContainer.innerHTML = '';
+            }, 5000);
+        }
+        
+        function setLoading(loading) {
+            const loginBtn = document.getElementById('loginBtn');
+            const loginText = document.getElementById('loginText');
+            const loginLoading = document.getElementById('loginLoading');
+            
+            if (loading) {
+                loginBtn.disabled = true;
+                loginText.style.display = 'none';
+                loginLoading.style.display = 'inline-block';
+            } else {
+                loginBtn.disabled = false;
+                loginText.style.display = 'inline';
+                loginLoading.style.display = 'none';
+            }
+        }
+        
+        function getDashboardUrl(role) {
+            const dashboards = {
+                'student': '../students/dashboard.html',
+                'teacher': '../teachers/dashboard.html',
+                'admin': '../admin/dashboard.html'
+            };
+            
+            return dashboards[role] || '../../index.html';
+        }
+        
+        // التحقق من وجود مستخدم مسجل دخول مسبقاً
+        document.addEventListener('DOMContentLoaded', function() {
+            const user = JSON.parse(localStorage.getItem('user') || sessionStorage.getItem('user') || 'null');
+            
+            if (user) {
+                showAlert('أنت مسجل دخول بالفعل. جاري التوجيه...', 'success');
+                setTimeout(() => {
+                    window.location.href = getDashboardUrl(user.role);
+                }, 1500);
+            }
+        });
+        
+        // بيانات تجريبية للاختبار
+        document.addEventListener('DOMContentLoaded', function() {
+            // إضافة رابط للبيانات التجريبية
+            const authFooter = document.querySelector('.auth-footer');
+            authFooter.innerHTML += `
+                <div style="margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--border-color); font-size: 0.8rem;">
+                    <p><strong>بيانات تجريبية للاختبار:</strong></p>
+                    <p>طالب: ali.ahmed@student.smartstep.edu | كلمة المرور: password123</p>
+                    <p>معلم: ahmed.math@smartstep.edu | كلمة المرور: password123</p>
+                    <p>إداري: admin@smartstep.edu | كلمة المرور: password123</p>
+                </div>
+            `;
+        });
+    </script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Set dummy stats for existing users
+            const dummyStats = {
+                students: 1250,
+                courses: 85,
+                teachers: 45,
+                progress: 95
+            };
+
+            // Example: Load dummy stats from localStorage or backend
+            const userStats = JSON.parse(localStorage.getItem('userStats')) || dummyStats;
+
+            console.log('User Stats:', userStats); // Replace with actual rendering logic
+        });
+    </script>
+</body>
+</html>
+

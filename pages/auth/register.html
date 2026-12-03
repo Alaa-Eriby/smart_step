@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إنشاء حساب جديد - جامعة بيشة</title>
+    
+    <!-- CSS Files -->
+    <link rel="stylesheet" href="../assets/css/modern-variables.css">
+    <link rel="stylesheet" href="../assets/css/modern-animations.css">
+    <link rel="stylesheet" href="../assets/css/base.css">
+    <link rel="stylesheet" href="../assets/css/components.css">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;900&display=swap" rel="stylesheet">
+    
+    <!-- Animate.css -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+    
+    <style>
+        :root {
+            --font-body: 'Tajawal', sans-serif;
+            --primary-500: #4f46e5;
+            --primary-600: #4338ca;
+            --gradient-primary: linear-gradient(135deg, #6366f1 0%, #4f46e5 100%);
+            --gradient-hero: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+            --gradient-success: linear-gradient(135deg, #10b981 0%, #3b82f6 100%);
+            --gradient-warning: linear-gradient(135deg, #f59e0b 0%, #ef4444 100%);
+            --gradient-danger: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+            --shadow-contact: 0 20px 25px -5px rgba(79, 70, 229, 0.1), 0 10px 10px -5px rgba(79, 70, 229, 0.04);
+            --card-bg: rgba(255, 255, 255, 0.95);
+            --glass-bg: rgba(255, 255, 255, 0.1);
+            --border-color: rgba(226, 232, 240, 0.8);
+        }
+        
+        body {
+            font-family: var(--font-body);
+            background-color: #f9fafb;
+            line-height: 1.6;
+        }
+        
+        .auth-container {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--gradient-hero);
+            padding: 2rem 1.5rem;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .auth-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000"><defs><radialGradient id="a" cx="50%" cy="50%"><stop offset="0%" stop-color="rgba(255,255,255,0.15)"/><stop offset="100%" stop-color="rgba(255,255,255,0)"/></radialGradient></defs><circle cx="20%" cy="20%" r="15%" fill="url(%23a)"/><circle cx="80%" cy="30%" r="20%" fill="url(%23a)"/><circle cx="40%" cy="70%" r="18%" fill="url(%23a)"/></svg>');
+            animation: float 8s ease-in-out infinite;
+        }
+        
+        .auth-card {
+            background: var(--card-bg);
+            border-radius: 1.5rem;
+            box-shadow: var(--shadow-contact);
+            overflow: hidden;
+            max-width: 500px;
+            width: 100%;
+            transform: translateY(0);
+            transition: all 0.3s ease;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .auth-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 25px 50px -12px rgba(79, 70, 229, 0.25);
+        }
+        
+        .auth-header {
+            background: var(--gradient-primary);
+            color: white;
+            padding: 2rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .auth-header::after {
+            content: '';
+            position: absolute;
+            bottom: -50px;
+            left: -50px;
+            width: 100px;
+            height: 100px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+        }
+        
+        .auth-header h1 {
+            margin: 0;
+            font-size: 1.8rem;
+            font-weight: 800;
+            position: relative;
+            z-index: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.75rem;
+        }
+        
+        .auth-header p {
+            margin: 0.5rem 0 0 0;
+            opacity: 0.9;
+            position: relative;
+            z-index: 1;
+            font-size: 1rem;
+        }
+        
+        .auth-body {
+            padding: 2rem;
+        }
+        
+        .role-selector {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+            background: #f3f4f6;
+            padding: 0.25rem;
+            border-radius: 0.75rem;
+        }
+        
+        .role-option {
+            flex: 1;
+            padding: 0.75rem;
+            text-align: center;
+            border: none;
+            background: transparent;
+            border-radius: 0.5rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+        
+        .role-option.active {
+            background: var(--gradient-primary);
+            color: white;
+            box-shadow: 0 4px 10px rgba(79, 70, 229, 0.3);
+        }
+        
+        .form-row {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+            flex: 1;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: #1f2937;
+            font-size: 0.95rem;
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 0.875rem 1.25rem;
+            border: 2px solid #e5e7eb;
+            border-radius: 0.75rem;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            font-family: var(--font-body);
+            background-color: #f9fafb;
+        }
+        
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary-500);
+            box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
+            background-color: white;
+        }
+        
+        .password-field {
+            position: relative;
+        }
+        
+        .password-toggle {
+            position: absolute;
+            left: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: #9ca3af;
+            transition: all 0.3s ease;
+        }
+        
+        .password-toggle:hover {
+            color: var(--primary-500);
+        }
+        
+        .password-strength {
+            margin-top: 0.5rem;
+            font-size: 0.8rem;
+            color: #6b7280;
+        }
+        
+        .strength-bar {
+            height: 4px;
+            background: #e5e7eb;
+            border-radius: 2px;
+            margin-top: 0.25rem;
+            overflow: hidden;
+        }
+        
+        .strength-fill {
+            height: 100%;
+            transition: all 0.3s ease;
+            border-radius: 2px;
+        }
+        
+        .strength-weak { background: var(--gradient-danger); width: 25%; }
+        .strength-fair { background: var(--gradient-warning); width: 50%; }
+        .strength-good { background: var(--gradient-success); width: 75%; }
+        .strength-strong { background: var(--gradient-primary); width: 100%; }
+        
+        .terms-checkbox {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+            margin-bottom: 1.5rem;
+            font-size: 0.9rem;
+        }
+        
+        .terms-checkbox input {
+            width: 18px;
+            height: 18px;
+            accent-color: var(--primary-500);
+            margin-top: 0.2rem;
+        }
+        
+        .terms-checkbox a {
+            color: var(--primary-500);
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        
+        .terms-checkbox a:hover {
+            color: var(--primary-600);
+            text-decoration: underline;
+        }
+        
+        .register-btn {
+            width: 100%;
+            padding: 1rem;
+            font-size: 1.125rem;
+            font-weight: 600;
+            border-radius: 0.75rem;
+            position: relative;
+            overflow: hidden;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.75rem;
+            color: white;
+        }
+        
+        .register-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--gradient-primary);
+            z-index: -1;
+            transition: all 0.3s ease;
+        }
+        
+        .register-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 15px -3px rgba(79, 70, 229, 0.3);
+        }
+        
+        .register-btn:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+        }
+        
+        .auth-footer {
+            text-align: center;
+            padding: 1rem 2rem 2rem;
+            color: #6b7280;
+        }
+        
+        .auth-footer a {
+            color: var(--primary-500);
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        .auth-footer a:hover {
+            color: var(--primary-600);
+            text-decoration: underline;
+        }
+        
+        .alert {
+            padding: 0.75rem 1rem;
+            border-radius: 0.5rem;
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+            animation: fadeIn 0.3s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .alert-error {
+            background: rgba(239, 68, 68, 0.1);
+            color: #ef4444;
+            border-left: 4px solid #ef4444;
+        }
+        
+        .alert-success {
+            background: rgba(16, 185, 129, 0.1);
+            color: #10b981;
+            border-left: 4px solid #10b981;
+        }
+        
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255,255,255,.3);
+            border-radius: 50%;
+            border-top-color: #fff;
+            animation: spin 1s ease-in-out infinite;
+        }
+        
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        
+        .back-home {
+            position: absolute;
+            top: 2rem;
+            right: 2rem;
+            color: white;
+            text-decoration: none;
+            font-size: 1.1rem;
+            opacity: 0.8;
+            transition: all 0.3s ease;
+            z-index: 2;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .back-home:hover {
+            opacity: 1;
+            transform: translateX(-5px);
+        }
+        
+        .field-error {
+            border-color: #ef4444 !important;
+        }
+        
+        .error-message {
+            color: #ef4444;
+            font-size: 0.8rem;
+            margin-top: 0.25rem;
+            animation: fadeIn 0.3s ease;
+        }
+        
+        /* Floating Animation */
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-20px);
+            }
+        }
+        
+        /* Responsive Styles */
+        @media (max-width: 768px) {
+            .auth-header {
+                padding: 1.5rem;
+            }
+            
+            .auth-body {
+                padding: 1.5rem;
+            }
+            
+            .form-row {
+                flex-direction: column;
+                gap: 0;
+            }
+            
+            .role-selector {
+                flex-wrap: wrap;
+            }
+            
+            .role-option {
+                flex: 1 0 40%;
+            }
+            
+            .back-home {
+                top: 1rem;
+                right: 1rem;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .auth-container {
+                padding: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="auth-container">
+        <a href="../index.html" class="back-home animate__animated animate__fadeInDown animate__delay-1s">
+            <i class="fas fa-arrow-right"></i> العودة للرئيسية
+        </a>
+        
+        <div class="auth-card animate__animated animate__fadeInUp">
+            <div class="auth-header">
+                <h1>
+                    <i class="fas fa-graduation-cap"></i>
+                    جامعة بيشة
+                </h1>
+                <p>إنشاء حساب جديد</p>
+            </div>
+            
+            <div class="auth-body">
+                <div class="role-selector">
+                    <button type="button" class="role-option active" data-role="student">طالب</button>
+                    <button type="button" class="role-option" data-role="teacher">معلم</button>
+                </div>
+                
+                <form id="registerForm">
+                    <div id="alertContainer"></div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="firstName">الاسم الأول *</label>
+                            <input type="text" id="firstName" name="firstName" class="form-control" required 
+                                   placeholder="أدخل اسمك الأول">
+                            <div class="error-message" id="firstNameError"></div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="lastName">اسم العائلة *</label>
+                            <input type="text" id="lastName" name="lastName" class="form-control" required 
+                                   placeholder="أدخل اسم العائلة">
+                            <div class="error-message" id="lastNameError"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="email">البريد الإلكتروني *</label>
+                        <input type="email" id="email" name="email" class="form-control" required 
+                               placeholder="أدخل بريدك الإلكتروني">
+                        <div class="error-message" id="emailError"></div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="phone">رقم الهاتف</label>
+                        <input type="tel" id="phone" name="phone" class="form-control" 
+                               placeholder="أدخل رقم هاتفك (اختياري)">
+                        <div class="error-message" id="phoneError"></div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="password">كلمة المرور *</label>
+                        <div class="password-field">
+                            <input type="password" id="password" name="password" class="form-control" required 
+                                   placeholder="أدخل كلمة مرور قوية">
+                            <button type="button" class="password-toggle" onclick="togglePassword('password', 'passwordIcon')">
+                                <i class="fas fa-eye" id="passwordIcon"></i>
+                            </button>
+                        </div>
+                        <div class="password-strength">
+                            <div class="strength-text" id="strengthText">قوة كلمة المرور</div>
+                            <div class="strength-bar">
+                                <div class="strength-fill" id="strengthFill"></div>
+                            </div>
+                        </div>
+                        <div class="error-message" id="passwordError"></div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="confirmPassword">تأكيد كلمة المرور *</label>
+                        <div class="password-field">
+                            <input type="password" id="confirmPassword" name="confirmPassword" class="form-control" required 
+                                   placeholder="أعد إدخال كلمة المرور">
+                            <button type="button" class="password-toggle" onclick="togglePassword('confirmPassword', 'confirmPasswordIcon')">
+                                <i class="fas fa-eye" id="confirmPasswordIcon"></i>
+                            </button>
+                        </div>
+                        <div class="error-message" id="confirmPasswordError"></div>
+                    </div>
+                    
+                    <div class="terms-checkbox">
+                        <input type="checkbox" id="terms" name="terms" required>
+                        <label for="terms">
+                            أوافق على <a href="#" target="_blank">شروط الخدمة</a> و <a href="#" target="_blank">سياسة الخصوصية</a>
+                        </label>
+                    </div>
+                    
+                    <button type="submit" class="register-btn" id="registerBtn">
+                        <span id="registerText">إنشاء الحساب</span>
+                        <span id="registerLoading" class="loading" style="display: none;"></span>
+                    </button>
+                </form>
+            </div>
+            
+            <div class="auth-footer">
+                <p>لديك حساب بالفعل؟ <a href="login.html">تسجيل الدخول</a></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript -->
+    <script>
+        let selectedRole = 'student';
+        
+        // Role selection handler
+        document.querySelectorAll('.role-option').forEach(button => {
+            button.addEventListener('click', function() {
+                document.querySelectorAll('.role-option').forEach(btn => btn.classList.remove('active'));
+                this.classList.add('active');
+                selectedRole = this.dataset.role;
+            });
+        });
+        
+        // Toggle password visibility
+        function togglePassword(fieldId, iconId) {
+            const passwordField = document.getElementById(fieldId);
+            const passwordIcon = document.getElementById(iconId);
+            
+            if (passwordField.type === 'password') {
+                passwordField.type = 'text';
+                passwordIcon.className = 'fas fa-eye-slash';
+            } else {
+                passwordField.type = 'password';
+                passwordIcon.className = 'fas fa-eye';
+            }
+        }
+        
+        // Password strength checker
+        document.getElementById('password').addEventListener('input', function() {
+            const password = this.value;
+            const strengthText = document.getElementById('strengthText');
+            const strengthFill = document.getElementById('strengthFill');
+            
+            let strength = 0;
+            let strengthLabel = '';
+            
+            // Length check
+            if (password.length >= 8) strength++;
+            // Lowercase check
+            if (/[a-z]/.test(password)) strength++;
+            // Uppercase check
+            if (/[A-Z]/.test(password)) strength++;
+            // Number check
+            if (/[0-9]/.test(password)) strength++;
+            // Special character check
+            if (/[^A-Za-z0-9]/.test(password)) strength++;
+            
+            strengthFill.className = 'strength-fill';
+            
+            switch (strength) {
+                case 0:
+                case 1:
+                    strengthLabel = 'ضعيفة جداً';
+                    strengthFill.classList.add('strength-weak');
+                    break;
+                case 2:
+                    strengthLabel = 'ضعيفة';
+                    strengthFill.classList.add('strength-weak');
+                    break;
+                case 3:
+                    strengthLabel = 'متوسطة';
+                    strengthFill.classList.add('strength-fair');
+                    break;
+                case 4:
+                    strengthLabel = 'جيدة';
+                    strengthFill.classList.add('strength-good');
+                    break;
+                case 5:
+                    strengthLabel = 'قوية';
+                    strengthFill.classList.add('strength-strong');
+                    break;
+            }
+            
+            strengthText.textContent = `قوة كلمة المرور: ${strengthLabel}`;
+        });
+        
+        // Password confirmation check
+        document.getElementById('confirmPassword').addEventListener('input', function() {
+            const password = document.getElementById('password').value;
+            const confirmPassword = this.value;
+            const errorDiv = document.getElementById('confirmPasswordError');
+            
+            if (confirmPassword && password !== confirmPassword) {
+                this.classList.add('field-error');
+                errorDiv.textContent = 'كلمات المرور غير متطابقة';
+            } else {
+                this.classList.remove('field-error');
+                errorDiv.textContent = '';
+            }
+        });
+        
+        // Form submission handler
+        document.getElementById('registerForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            // Reset errors
+            clearErrors();
+            
+            const formData = {
+                first_name: document.getElementById('firstName').value.trim(),
+                last_name: document.getElementById('lastName').value.trim(),
+                email: document.getElementById('email').value.trim(),
+                phone: document.getElementById('phone').value.trim(),
+                password: document.getElementById('password').value,
+                role: selectedRole
+            };
+            
+            // Validate form
+            if (!validateForm(formData)) {
+                return;
+            }
+            
+            // Show loading state
+            setLoading(true);
+            
+            try {
+                // Simulate API call
+                await new Promise(resolve => setTimeout(resolve, 1500));
+                
+                // Mock success response
+                const mockUser = {
+                    id: Math.floor(Math.random() * 1000),
+                    name: `${formData.first_name} ${formData.last_name}`,
+                    email: formData.email,
+                    role: selectedRole,
+                    token: "mock-token-" + Math.random().toString(36).substr(2, 9)
+                };
+                
+                showAlert('تم إنشاء الحساب بنجاح! جاري التوجيه...', 'success');
+                
+                // Store user data
+                sessionStorage.setItem('user', JSON.stringify(mockUser));
+                
+                // Redirect to dashboard
+                setTimeout(() => {
+                    window.location.href = getDashboardUrl(selectedRole);
+                }, 1500);
+                
+            } catch (error) {
+                console.error('Registration error:', error);
+                showAlert('حدث خطأ أثناء إنشاء الحساب', 'error');
+            } finally {
+                setLoading(false);
+            }
+        });
+        
+        function validateForm(data) {
+            let isValid = true;
+            
+            // First name validation
+            if (!data.first_name) {
+                showFieldError('firstName', 'الاسم الأول مطلوب');
+                isValid = false;
+            }
+            
+            // Last name validation
+            if (!data.last_name) {
+                showFieldError('lastName', 'اسم العائلة مطلوب');
+                isValid = false;
+            }
+            
+            // Email validation
+            if (!data.email) {
+                showFieldError('email', 'البريد الإلكتروني مطلوب');
+                isValid = false;
+            } else if (!isValidEmail(data.email)) {
+                showFieldError('email', 'البريد الإلكتروني غير صحيح');
+                isValid = false;
+            }
+            
+            // Password validation
+            if (!data.password) {
+                showFieldError('password', 'كلمة المرور مطلوبة');
+                isValid = false;
+            } else if (data.password.length < 8) {
+                showFieldError('password', 'كلمة المرور يجب أن تكون 8 أحرف على الأقل');
+                isValid = false;
+            }
+            
+            // Password confirmation
+            const confirmPassword = document.getElementById('confirmPassword').value;
+            if (data.password !== confirmPassword) {
+                showFieldError('confirmPassword', 'كلمات المرور غير متطابقة');
+                isValid = false;
+            }
+            
+            // Terms agreement
+            if (!document.getElementById('terms').checked) {
+                showAlert('يجب الموافقة على شروط الخدمة وسياسة الخصوصية', 'error');
+                isValid = false;
+            }
+            
+            return isValid;
+        }
+        
+        function showFieldError(fieldId, message) {
+            const field = document.getElementById(fieldId);
+            const errorDiv = document.getElementById(fieldId + 'Error');
+            
+            field.classList.add('field-error');
+            errorDiv.textContent = message;
+        }
+        
+        function clearErrors() {
+            document.querySelectorAll('.field-error').forEach(field => {
+                field.classList.remove('field-error');
+            });
+            
+            document.querySelectorAll('.error-message').forEach(error => {
+                error.textContent = '';
+            });
+        }
+        
+        function isValidEmail(email) {
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            return emailRegex.test(email);
+        }
+        
+        function showAlert(message, type) {
+            const alertContainer = document.getElementById('alertContainer');
+            const alertClass = type === 'error' ? 'alert-error' : 'alert-success';
+            
+            alertContainer.innerHTML = `
+                <div class="alert ${alertClass}">
+                    ${message}
+                </div>
+            `;
+            
+            // Hide alert after 5 seconds
+            setTimeout(() => {
+                alertContainer.innerHTML = '';
+            }, 5000);
+        }
+        
+        function setLoading(loading) {
+            const registerBtn = document.getElementById('registerBtn');
+            const registerText = document.getElementById('registerText');
+            const registerLoading = document.getElementById('registerLoading');
+            
+            if (loading) {
+                registerBtn.disabled = true;
+                registerText.style.display = 'none';
+                registerLoading.style.display = 'inline-block';
+            } else {
+                registerBtn.disabled = false;
+                registerText.style.display = 'inline';
+                registerLoading.style.display = 'none';
+            }
+        }
+        
+        function getDashboardUrl(role) {
+            const dashboards = {
+                'student': '../students/dashboard.html',
+                'teacher': '../teachers/dashboard.html',
+                'admin': '../admin/dashboard.html'
+            };
+            
+            return dashboards[role] || '../index.html';
+        }
+        
+        // Check for existing logged-in user
+        document.addEventListener('DOMContentLoaded', function() {
+            const user = JSON.parse(localStorage.getItem('user') || sessionStorage.getItem('user') || 'null');
+            
+            if (user) {
+                showAlert('أنت مسجل دخول بالفعل. جاري التوجيه...', 'success');
+                setTimeout(() => {
+                    window.location.href = getDashboardUrl(user.role);
+                }, 1500);
+            }
+        });
+    </script>
+</body>
+</html>

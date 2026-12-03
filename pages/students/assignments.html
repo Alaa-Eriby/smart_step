@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>واجباتي | جامعة بيشة</title>
+    <link rel="stylesheet" href="../../assets/css/modern-variables.css">
+    <link rel="stylesheet" href="../../assets/css/modern-animations.css">
+    <link rel="stylesheet" href="../../assets/css/base.css">
+    <link rel="stylesheet" href="../../assets/css/components.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body { background: var(--background); }
+        .assignments-table-modern th, .assignments-table-modern td { text-align: center; }
+        .assignment-status { font-weight: bold; }
+        .assignment-status.done { color: green; }
+        .assignment-status.pending { color: orange; }
+        .assignment-status.late { color: red; }
+        .btn-upload-modern { padding: 6px 18px; font-size: 1rem; }
+    </style>
+</head>
+<body>
+    <!-- Modern Header -->
+    <header class="modern-header" id="header">
+        <nav class="navbar-modern">
+            <a href="../../index.html" class="nav-brand-modern">
+                <img src="../../assets/images/university-logo.png" alt="University Logo" style="height: 40px; margin-right: 10px;">
+                <span>جامعة بيشة</span>
+            </a>
+            <ul class="nav-menu-modern" id="navMenu">
+                <li><a href="../../index.html" class="nav-link-modern">الرئيسية</a></li>
+                <li><a href="../courses/browse.html" class="nav-link-modern">المقررات</a></li>
+                <li><a href="#" class="nav-link-modern active">واجباتي</a></li>
+            </ul>
+            <div class="nav-actions-modern">
+                <a href="../auth/login.html" class="btn-modern btn-outline-modern">تسجيل الخروج</a>
+            </div>
+            <button class="mobile-menu-toggle-modern" id="mobileToggle">
+                <i class="fas fa-bars"></i>
+            </button>
+        </nav>
+    </header>
+
+    <main style="margin-top:100px;min-height:70vh;">
+        <div class="container-xl" style="max-width:1100px;margin:0 auto;padding:40px 16px;">
+            <h1 class="section-title-modern scroll-reveal" style="margin-bottom:32px;">قائمة الواجبات</h1>
+            <div class="stats-grid-modern" style="margin-bottom:32px;">
+                <div class="stat-card-modern scroll-reveal hover-lift">
+                    <div class="stat-number-modern" style="font-size:2rem;">3</div>
+                    <div class="stat-label-modern">إجمالي الواجبات</div>
+                </div>
+                <div class="stat-card-modern scroll-reveal hover-lift animate-delay-200">
+                    <div class="stat-number-modern" style="font-size:2rem;color:orange;">1</div>
+                    <div class="stat-label-modern">قيد التسليم</div>
+                </div>
+                <div class="stat-card-modern scroll-reveal hover-lift animate-delay-300">
+                    <div class="stat-number-modern" style="font-size:2rem;color:green;">1</div>
+                    <div class="stat-label-modern">تم التسليم</div>
+                </div>
+                <div class="stat-card-modern scroll-reveal hover-lift animate-delay-500">
+                    <div class="stat-number-modern" style="font-size:2rem;color:red;">1</div>
+                    <div class="stat-label-modern">متأخر</div>
+                </div>
+            </div>
+            <div style="overflow-x:auto;">
+                <table class="assignments-table-modern scroll-reveal" style="width:100%;background:white;border-radius:24px;box-shadow:var(--shadow-lg);">
+                    <thead style="background:var(--primary-50);">
+                        <tr>
+                            <th>#</th>
+                            <th>اسم الواجب</th>
+                            <th>المادة</th>
+                            <th>تاريخ التسليم</th>
+                            <th>الحالة</th>
+                            <th>رفع الحل</th>
+                            <th>ملاحظات المعلم</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- بيانات وهمية للعرض -->
+                        <tr>
+                            <td>1</td>
+                            <td>واجب الكسور</td>
+                            <td>رياضيات</td>
+                            <td>2025-08-10</td>
+                            <td><span class="assignment-status pending">قيد التسليم</span></td>
+                            <td>
+                                <input type="file" id="upload1" style="display:none;">
+                                <label for="upload1" class="btn-modern btn-upload-modern btn-outline-modern"><i class="fas fa-upload"></i> رفع</label>
+                            </td>
+                            <td>-</td>
+                        </tr>
+                        <tr>
+                            <td>2</td>
+                            <td>تقرير الطاقة</td>
+                            <td>علوم</td>
+                            <td>2025-08-05</td>
+                            <td><span class="assignment-status late">متأخر</span></td>
+                            <td>
+                                <input type="file" id="upload2" style="display:none;">
+                                <label for="upload2" class="btn-modern btn-upload-modern btn-outline-modern"><i class="fas fa-upload"></i> رفع</label>
+                            </td>
+                            <td>يرجى الالتزام بالموعد</td>
+                        </tr>
+                        <tr>
+                            <td>3</td>
+                            <td>مشروع البرمجة</td>
+                            <td>حاسب</td>
+                            <td>2025-08-20</td>
+                            <td><span class="assignment-status done">تم التسليم</span></td>
+                            <td>
+                                <span style="color:green;font-weight:bold;">تم الرفع</span>
+                            </td>
+                            <td>عمل ممتاز!</td>
+                        </tr>
+                        <!-- نهاية البيانات الوهمية -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer-modern">
+        <div class="footer-content-modern">
+            <div class="footer-grid-modern">
+                <div>
+                    <div class="footer-brand-modern">
+                        <i class="fas fa-graduation-cap"></i>
+                        <span>جامعة بيشة</span>
+                    </div>
+                    <p class="footer-description-modern">منصة التعليم الذكية التي تدعم رحلتكم التعليمية بأحدث التقنيات والأساليب التعليمية المتطورة لتحقيق أفضل النتائج.</p>
+                    <div class="social-links-modern">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="footer-section-title-modern">روابط سريعة</h4>
+                    <ul class="footer-links-modern">
+                        <li><a href="../../index.html">الرئيسية</a></li>
+                        <li><a href="../courses/browse.html">المقررات</a></li>
+                        <li><a href="#">واجباتي</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="footer-section-title-modern">الخدمات</h4>
+                    <ul class="footer-links-modern">
+                        <li><a href="../courses/browse.html">تصفح المقررات</a></li>
+                        <li><a href="../auth/register.html">إنشاء حساب</a></li>
+                        <li><a href="../auth/login.html">تسجيل الدخول</a></li>
+                        <li><a href="#">الدعم الفني</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="footer-section-title-modern">تواصل معنا</h4>
+                    <div class="footer-description-modern">
+                        <p><i class="fas fa-envelope"></i> info@ub.edu.sa</p>
+                        <p><i class="fas fa-phone"></i> +966 11 123 4567</p>
+                        <p><i class="fas fa-map-marker-alt"></i> بيشة، المملكة العربية السعودية</p>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom-modern">
+                <p>&copy; 2025 جامعة بيشة. جميع الحقوق محفوظة.</p>
+            </div>
+        </div>
+    </footer>
+    <script src="../../assets/js/main.js"></script>
+    <script>
+    // رسالة وهمية عند رفع الواجب
+    document.querySelectorAll('.btn-upload-modern').forEach(function(label) {
+        label.addEventListener('click', function() {
+            setTimeout(function() {
+                alert('تم رفع الواجب بنجاح!');
+            }, 500);
+        });
+    });
+    // تفعيل الحركات الجمالية
+    window.addEventListener('DOMContentLoaded', function() {
+        document.querySelectorAll('.scroll-reveal').forEach(function(el) {
+            el.classList.add('revealed');
+        });
+    });
+    </script>
+</body>
+</html>
